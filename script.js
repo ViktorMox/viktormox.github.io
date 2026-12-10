@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ipTooltip = document.getElementById('ip-tooltip');
     if (ipCopyBtn && ipTooltip) {
         ipCopyBtn.addEventListener('click', () => {
-            const ip = "mc.globeland.ru";
+            const ip = "play.globeland.ru";
             navigator.clipboard.writeText(ip).then(() => {
                 ipTooltip.textContent = "Скопировано!";
                 ipTooltip.classList.add('copied');
@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const rawText = el.textContent.trim();
                     if (!rawText || rawText.length < 3) return;
                     // Пропускаем служебные плашки IP
-                    if (rawText.includes('IP > mc.globeland.ru') && rawText.length < 40) return;
+                    if (rawText.includes('IP > play.globeland.ru') && rawText.length < 40) return;
 
                     // Находим ближайший заголовок раздела для контекста
                     let contextHeading = '';
