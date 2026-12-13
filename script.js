@@ -762,7 +762,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
             const isTyping = activeTag === 'input' || activeTag === 'textarea';
 
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            // Проверяем по e.code (KeyK), а не по e.key, чтобы хоткей работал
+            // и при русской раскладке, когда e.key === 'л'
+            if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyK' || e.key.toLowerCase() === 'k')) {
                 e.preventDefault();
                 searchInput.focus();
                 searchInput.select();
